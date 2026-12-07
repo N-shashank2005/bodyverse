@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Link phone</title>
+<style>body{margin:0;font:15px system-ui,sans-serif;background:#0A1424;color:#E8EEF8;padding:22px}h1{font-size:20px}.r{margin:18px 0}label{display:flex;justify-content:space-between;font-weight:600}input{width:100%;accent-color:#4FF0C0}button{width:100%;padding:15px;border:0;border-radius:16px;background:#4FF0C0;color:#06231B;font:700 15px system-ui;margin-top:12px}small{color:#8FA3C4}</style></head><body>
+<h1>Link this phone to your twin</h1><p>Code <b id="c" style="color:#4FF0C0;letter-spacing:.2em"></b></p><div id="f"></div>
+<button id="ble">Connect Bluetooth heart-rate band</button><button id="send">Send to my twin</button><p><small id="st"></small></p>
+<script>
+const code=(new URLSearchParams(location.search).get('code')||'').toUpperCase();document.getElementById('c').textContent=code||'missing';
+const F=[['sleep','Sleep (h)',3,10,.5,7],['water','Water (L)',0,4,.25,1.5],['move','Active minutes',0,150,5,30],['food','Food quality',0,10,1,6],['stress','Stress',0,10,1,4]],D={};
+F.forEach(([k,l,a,b,s,v])=>{D[k]=v;const r=document.createElement('div');r.className='r';r.innerHTML='<label><span>'+l+'</span><span id="v'+k+'">'+v+'</span></label><input type="range" min="'+a+'" max="'+b+'" step="'+s+'" value="'+v+'">';r.querySelector('input').oninput=e=>{D[k]=+e.target.value;document.getElementById('v'+k).textContent=D[k]};document.getElementById('f').appendChild(r)});
+const st=t=>document.getElementById('st').textContent=t;
+async function send(){try{const r=await fetch('/api/pair',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({code,data:D})});st(r.ok?'Sent. Check your twin.':'Could not send: '+(await r.json()).error)}catch(e){st('Server not reachable.')}}
+document.getElementById('send').onclick=send;
+document.getElementById('ble').onclick=async()=>{if(!navigator.bluetooth)return st('Bluetooth needs Chrome on Android.');try{const d=await navigator.bluetooth.requestDevice({filters:[{services:['heart_rate']}]}),s=await d.gatt.connect(),c=await(await s.getPrimaryService('heart_rate')).getCharacteristic('heart_rate_measurement');
+c.addEventListener('characteristicvaluechanged',e=>{const v=e.target.value;D.hr=v.getUint8(0)&1?v.getUint16(1,true):v.getUint8(1)});await c.startNotifications();setInterval(send,4000);st('Streaming heart rate every 4 seconds.')}catch(e){st('No device connected.')}};
+</script></body></html>

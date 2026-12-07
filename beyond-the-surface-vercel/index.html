@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Beyond the Surface · Human Digital Twin</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0A1424"><link rel="icon" href="icon.svg">
+</head>
+<body>
+<div id="app">
+<div id="ring" role="alert" hidden><b>Time to log your day</b><p>Tell your twin how today went.</p><div><button id="rlog">Log now</button><button id="rsnz">Snooze 10 min</button><button id="rstop">Dismiss</button></div></div>
+<header><button id="burger" aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button><div><h1>Beyond the Surface</h1><p>Your living digital twin, updated live</p></div></header>
+<main>
+<section class="tab on" id="t-twin">
+<div class="card tell"><h3 style="font-size:14px">Tell your twin about today</h3>
+<div style="display:flex;gap:8px;margin-top:10px"><input id="say" type="text" placeholder="e.g. I slept 4 hrs, drank 1 litre, walked 20 min" aria-label="Describe your day"><button id="tellgo">Update</button></div>
+<div class="chips" style="padding-bottom:0;margin-top:8px"><button class="chip" data-say="Today I slept 4 hrs, had pizza, felt very stressed">Slept 4 hrs</button><button class="chip" data-say="Slept 8 hours, drank 2.5 litres, 45 min gym, healthy food, relaxed">Great day</button><button class="chip" data-say="Slept 5.5 hours, 2 hr workout 120 min, 1 litre water">Hard training</button></div>
+<div id="rep" hidden></div></div>
+<div class="seg" id="vw"><button class="on" data-v="body">Organs</button><button data-v="skel">Skeleton scan</button></div>
+<div class="seg" id="hz"></div>
+<div class="stage">
+<div class="vital"><b id="vit">0</b><span id="vitl">Twin vitality</span></div>
+<div class="signs" id="signs"></div><div class="hint">Drag to rotate · tap an organ</div>
+<canvas id="gl" aria-label="Rotatable 3D body. Tap an organ system to inspect it."></canvas>
+</div>
+<div class="chips" id="chips"></div>
+<div class="card" id="detail"></div>
+<div id="skp" hidden></div>
+</section>
+
+<section class="tab" id="t-log">
+<div class="card"><h3 style="font-size:14px">Daily check-in alarm</h3><div style="display:flex;gap:8px;margin-top:10px"><input type="time" id="altime" value="21:00" aria-label="Alarm time"><button class="pill" id="alset">Set alarm</button><button class="pill ghost" id="altest">Test</button></div><p id="alst">No alarm set.</p><button class="pill ghost" id="alics" style="margin-top:10px;width:100%">Add to phone calendar (rings even when the app is closed)</button></div>
+<p class="lead">Log today in seconds. Every slider rewires your twin and the cause-and-effect chains behind it.</p>
+<div class="presets" id="presets"></div>
+<div id="sliders"></div>
+<button class="pill big" id="scanbtn">Scan my body now</button>
+</section>
+
+<section class="tab" id="t-why">
+<p class="lead">Not just what happened: why your body is responding this way, traced step by step.</p>
+<div id="lever"></div><div id="chains"></div>
+</section>
+
+<section class="tab" id="t-devices">
+<p class="lead">Connect a heart-rate band or your phone. Live data feeds your twin.</p>
+<div class="card"><h3>Bluetooth heart rate <em id="hr" style="font-size:26px;color:var(--bad)">--</em></h3><p id="blest">Works with Bluetooth heart-rate straps, watches and bands that broadcast heart rate. Needs Chrome or Edge (Android or desktop) over HTTPS.</p><button class="pill big" id="bleb">Connect Bluetooth device</button></div>
+<div class="card"><h3>Connect your mobile</h3><p>Open the pairing link on your phone, set today’s numbers or stream its heart-rate band, and they appear here live.</p><div id="pairbox"></div><button class="pill big" id="pairb">Create pairing link</button></div>
+</section>
+<section class="tab" id="t-hist"><p class="lead">Your last 30 logged days, saved on the server.</p><div id="histl"></div></section>
+<section class="tab" id="t-ask">
+<p class="lead">Ask your twin anything: symptoms, food, training, sleep, mindset, “what if” changes. Answers use your live numbers.</p>
+<div class="chips wrap" id="qs"></div>
+<div style="display:flex;gap:8px"><input id="q" type="text" placeholder="Ask about your body…" aria-label="Question"><button id="go">Ask</button></div>
+<div class="card" style="margin-top:12px"><p id="ans" style="white-space:pre-wrap;color:var(--tx);margin:0">Pick a question or type your own.</p></div>
+</section>
+
+<section class="tab" id="t-future">
+<p class="lead">If you repeat today for months, your body adapts. Here is where each path leads.</p>
+<div class="card"><h3>Vitality over 6 months</h3><svg id="chart" viewBox="0 0 340 170" style="width:100%;margin-top:8px"></svg>
+<div id="legend"><span><i style="background:var(--mid)"></i>Today repeated</span><span><i style="background:var(--ok)"></i>Balanced rhythm</span></div></div>
+<div id="drift"></div>
+</section>
+</main>
+<nav id="nav"></nav>
+<aside id="side" aria-label="Menu"></aside><div id="scrim" hidden></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
